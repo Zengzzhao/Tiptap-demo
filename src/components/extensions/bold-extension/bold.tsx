@@ -74,7 +74,8 @@ export const underscorePasteRegex =
 export const Bold = Mark.create<BoldOptions>({
   name: "bold", // 标记在schema中的名称，用于this.type/name/commands等标识
 
-  // 提供默认选项，当创建扩展时可以传入自定义选项覆盖这些默认值（例如Bold.configure({HTMLAttributes:{class:'my-bold'}})）
+  // 提供默认选项，当创建扩展时可以传入自定义选项覆盖这些默认值（例如Bold.configure({HTMLAttributes:{class:'my-bold'}})
+  // 添加的选项可以在parseHTML、renderHTML方法中使用，通过this.options.XXX访问
   addOptions() {
     return {
       HTMLAttributes: {},
@@ -108,6 +109,8 @@ export const Bold = Mark.create<BoldOptions>({
   },
 
   // 从prosemirror schema->HTML的转换规则,将bold标记渲染为HTML
+  // 接受HTMLAttributes参数，表示该标记上要添加的属性
+  // 返回是一个数组，第一个值是HTML标签的名称。第二个值是一个对象或一个数组，若是对象它被解释为一组属性。第三个值是一个数字，用于指示应该插入内容的位置。
   renderHTML({ HTMLAttributes }) {
     return (
       <strong {...mergeAttributes(this.options.HTMLAttributes, HTMLAttributes)}>
@@ -145,13 +148,14 @@ export const Bold = Mark.create<BoldOptions>({
     };
   },
 
-  // 添加输入规则支持
+  // 添加输入规则支持（用户输入时当检测到匹配模式时，执行相应的转换，如添加标记、插入节点、运行命令等）
   // 当用户输入满足正则表达式的内容时，自动将其转换为bold标记
   addInputRules() {
     return [
       markInputRule({
-        find: starInputRegex,
-        type: this.type,
+        find: starInputRegex, // 匹配输入规则的正则表达式
+        type: this.type, // 要应用/添加的mark类型
+        // getAttributes从正则表达式匹配中提取属性并传递给节点/标记
       }),
       markInputRule({
         find: underscoreInputRegex,
