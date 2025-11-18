@@ -24,9 +24,8 @@
 <script setup lang="ts">
 import { useEditor, EditorContent } from "@tiptap/vue-3";
 import StarterKit from "@tiptap/starter-kit";
+import { Markdown } from "@tiptap/markdown";
 import { onBeforeUnmount, watch } from "vue";
-import { Extension1 } from "./extensions/extension1";
-import Bold from "@tiptap/extension-bold";
 
 const props = defineProps<{
   modelContent: string;
@@ -37,20 +36,21 @@ const emits = defineEmits<{
 // 编辑器实例
 const editor = useEditor({
   content: props.modelContent,
-  extensions: [
-    StarterKit,
-    Extension1,
-    Bold.configure({
-      HTMLAttributes: {
-        class: "my-bold",
-      },
-    }),
-  ],
+  extensions: [StarterKit, Markdown],
+  contentType: "markdown",
   onUpdate: ({ editor }) => {
     // 编辑器内容变化，往父组件同步
     emits("update:modelContent", editor.getHTML());
-    console.log(editor.getHTML());
-    console.log(editor.getJSON());  
+    // console.log(editor.getHTML());
+    // console.log(editor.getJSON());
+    // console.log(editor.getText());
+    fetch("http://localhost:3000/saveContent", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify({ content: editor.getText() }),
+    });
   },
 });
 // 外部v-model更新内容，同步到编辑器

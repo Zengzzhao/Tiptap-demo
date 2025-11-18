@@ -14,6 +14,15 @@ importers:
       '@tiptap/extension-bold':
         specifier: ^3.10.4
         version: 3.10.4(@tiptap/core@3.10.4(@tiptap/pm@3.10.1))
+      '@tiptap/extension-highlight':
+        specifier: ^3.10.7
+        version: 3.10.7(@tiptap/core@3.10.4(@tiptap/pm@3.10.1))
+      '@tiptap/extension-typography':
+        specifier: ^3.10.7
+        version: 3.10.7(@tiptap/core@3.10.4(@tiptap/pm@3.10.1))
+      '@tiptap/markdown':
+        specifier: ^3.10.7
+        version: 3.10.7(@tiptap/core@3.10.4(@tiptap/pm@3.10.1))(@tiptap/pm@3.10.1)
       '@tiptap/pm':
         specifier: ^3.10.1
         version: 3.10.1
@@ -552,6 +561,11 @@ packages:
     peerDependencies:
       '@tiptap/core': ^3.10.1
 
+  '@tiptap/extension-highlight@3.10.7':
+    resolution: {integrity: sha512-cm7b4RSuGYj+PKEMDC/fkJw/qs1lhrfIwMSWkGmM/VG94FhRsup8VKrhrftnZTzsXDdqpTOIfXI+5tx2we61lQ==}
+    peerDependencies:
+      '@tiptap/core': ^3.10.7
+
   '@tiptap/extension-horizontal-rule@3.10.1':
     resolution: {integrity: sha512-P9dJrVnVlYTESmXWMDmAMHw1TLHZwKQV8Yfz1f8mCuuIHTR++hoWVgjZ70MYZzdAMCug3FWsmDjo+sxGCWOTpg==}
     peerDependencies:
@@ -605,6 +619,11 @@ packages:
     peerDependencies:
       '@tiptap/core': ^3.10.1
 
+  '@tiptap/extension-typography@3.10.7':
+    resolution: {integrity: sha512-QEIwsxX+2/5fs5xWKInlMK6ZlpYkEqnUj3qUygzEEeH/w4qhIY5m8XTn3jG5kkvc+NawtlM3cK4mMZ1Ifs1QOA==}
+    peerDependencies:
+      '@tiptap/core': ^3.10.7
+
   '@tiptap/extension-underline@3.10.1':
     resolution: {integrity: sha512-U56hHqCSjwP8wAq28n6A+l+aNW/DxJXiaNwXs7YlC4IjRDkbsl5q53UcOlRCoVnYVY2mxj1L6Zmu2u6dhjeuSQ==}
     peerDependencies:
@@ -615,6 +634,12 @@ packages:
     peerDependencies:
       '@tiptap/core': ^3.10.1
       '@tiptap/pm': ^3.10.1
+
+  '@tiptap/markdown@3.10.7':
+    resolution: {integrity: sha512-zlmIX/jlcqPajsEai/xPoCOx9VwQN3+CrjXhGnJwVrdvMXJdTUwfoDOhMwq2Kc21vrinaSgH8WJSv6MuM6TF8w==}
+    peerDependencies:
+      '@tiptap/core': ^3.10.7
+      '@tiptap/pm': ^3.10.7
 
   '@tiptap/pm@3.10.1':
     resolution: {integrity: sha512-LhTRI+bECLFqitWN821A7faVFVw5OitFGWn45LIIRc/1Jg3lkqsaqx3LcLN1sjXd+f/vfoeXLKSD6VJvv/B/nQ==}
@@ -1138,6 +1163,11 @@ packages:
 
   markdown-it@14.1.0:
     resolution: {integrity: sha512-a54IwgWPaeBCAAsv13YgmALOF1elABB08FxO9i+r4VFk5Vl4pKokRPeX8u5TCgSsPi6ec1otfLjdOpVcgbpshg==}
+    hasBin: true
+
+  marked@16.4.2:
+    resolution: {integrity: sha512-TI3V8YYWvkVf3KJe1dRkpnjs68JUPyEa5vjKrp1XEEJUAOaQc+Qj+L1qWbPd0SJuAdQkFU0h73sXXqwDYxsiDA==}
+    engines: {node: '>= 20'}
     hasBin: true
 
   mdurl@2.0.0:
@@ -2240,6 +2270,10 @@ snapshots:
     dependencies:
       '@tiptap/core': 3.10.4(@tiptap/pm@3.10.1)
 
+  '@tiptap/extension-highlight@3.10.7(@tiptap/core@3.10.4(@tiptap/pm@3.10.1))':
+    dependencies:
+      '@tiptap/core': 3.10.4(@tiptap/pm@3.10.1)
+
   '@tiptap/extension-horizontal-rule@3.10.1(@tiptap/core@3.10.4(@tiptap/pm@3.10.1))(@tiptap/pm@3.10.1)':
     dependencies:
       '@tiptap/core': 3.10.4(@tiptap/pm@3.10.1)
@@ -2284,6 +2318,10 @@ snapshots:
     dependencies:
       '@tiptap/core': 3.10.4(@tiptap/pm@3.10.1)
 
+  '@tiptap/extension-typography@3.10.7(@tiptap/core@3.10.4(@tiptap/pm@3.10.1))':
+    dependencies:
+      '@tiptap/core': 3.10.4(@tiptap/pm@3.10.1)
+
   '@tiptap/extension-underline@3.10.1(@tiptap/core@3.10.4(@tiptap/pm@3.10.1))':
     dependencies:
       '@tiptap/core': 3.10.4(@tiptap/pm@3.10.1)
@@ -2292,6 +2330,12 @@ snapshots:
     dependencies:
       '@tiptap/core': 3.10.4(@tiptap/pm@3.10.1)
       '@tiptap/pm': 3.10.1
+
+  '@tiptap/markdown@3.10.7(@tiptap/core@3.10.4(@tiptap/pm@3.10.1))(@tiptap/pm@3.10.1)':
+    dependencies:
+      '@tiptap/core': 3.10.4(@tiptap/pm@3.10.1)
+      '@tiptap/pm': 3.10.1
+      marked: 16.4.2
 
   '@tiptap/pm@3.10.1':
     dependencies:
@@ -2923,6 +2967,8 @@ snapshots:
       mdurl: 2.0.0
       punycode.js: 2.3.1
       uc.micro: 2.1.0
+
+  marked@16.4.2: {}
 
   mdurl@2.0.0: {}
 
