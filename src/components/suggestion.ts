@@ -59,45 +59,33 @@ export default {
 
   render: () => {
     let component: any;
-
     return {
       onStart: (props: any) => {
         component = new VueRenderer(MentionList, {
           props,
           editor: props.editor,
         });
-
         if (!props.clientRect) {
           return;
         }
-
         component.element.style.position = "absolute";
-
         document.body.appendChild(component.element);
-
         updatePosition(props.editor, component.element);
       },
-
       onUpdate(props: any) {
         component.updateProps(props);
-
         if (!props.clientRect) {
           return;
         }
-
         updatePosition(props.editor, component.element);
       },
-
       onKeyDown(props: any) {
         if (props.event.key === "Escape") {
           component.destroy();
-
           return true;
         }
-
         return component.ref?.onKeyDown(props);
       },
-
       onExit() {
         component.element.remove();
         component.destroy();

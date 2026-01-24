@@ -87,21 +87,15 @@ onBeforeUnmount(() => {
   }
 }
 // 编辑器样式
-:global(.tiptap) {
+:deep(.tiptap) {
   padding: 20px;
   border: 2px solid #ccc;
   outline: none;
-  .my-bold {
-    color: rebeccapurple;
-  }
-  :first-child {
-    margin-top: 0;
-  }
   .mention {
-    background-color: var(--purple-light);
+    background-color: rgba(88, 5, 255, 0.05);
     border-radius: 0.4rem;
     box-decoration-break: clone;
-    color: var(--purple);
+    color: #6a00f5;
     padding: 0.1rem 0.3rem;
   }
 }
