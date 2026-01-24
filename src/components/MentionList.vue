@@ -16,7 +16,7 @@
 
 <script setup lang="ts">
 import { ref, watch } from "vue";
-export interface Props {
+interface Props {
   items: Array<any>;
   command: Function;
 }
@@ -28,6 +28,23 @@ watch(
     selectedIndex.value = 0;
   },
 );
+const upHandler = () => {
+  selectedIndex.value =
+    (selectedIndex.value + props.items.length - 1) % props.items.length;
+};
+const downHandler = () => {
+  selectedIndex.value = (selectedIndex.value + 1) % props.items.length;
+};
+const selectItem = (index: number) => {
+  const item = props.items[index];
+  if (item) {
+    // 选中某项时，执行传入的command回调
+    // 此处suggestion中没有自定义，直接使用Mention的默认回调：将@xxx替换为一个mention节点（源码实现为mention的suggestion配置会使用/utils/get-default-suggestion-attributes.ts，其中它的command回调中插入了mention）
+    // 也可以在suggestion的command中自定义
+    props.command({ id: item });
+  }
+};
+
 const onKeyDown = ({ event }: { event: KeyboardEvent }) => {
   if (event.key === "ArrowUp") {
     upHandler();
@@ -46,20 +63,6 @@ const onKeyDown = ({ event }: { event: KeyboardEvent }) => {
 
   return false;
 };
-const upHandler = () => {
-  selectedIndex.value =
-    (selectedIndex.value + props.items.length - 1) % props.items.length;
-};
-const downHandler = () => {
-  selectedIndex.value = (selectedIndex.value + 1) % props.items.length;
-};
-const selectItem = (index: number) => {
-  const item = props.items[index];
-  if (item) {
-    props.command({ id: item });
-  }
-};
-
 defineExpose({
   onKeyDown,
 });

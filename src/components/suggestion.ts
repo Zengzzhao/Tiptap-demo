@@ -24,6 +24,7 @@ const updatePosition = (editor: any, element: HTMLElement) => {
   });
 };
 
+// 参见源码：https://github.com/ueberdosis/tiptap/blob/main/packages/suggestion/src/suggestion.ts
 export default {
   items: ({ query }: { query: string }) => {
     return [
@@ -57,6 +58,7 @@ export default {
       .slice(0, 5);
   },
 
+  // 渲染函数：自动渲染出弹窗
   render: () => {
     let component: any;
     return {

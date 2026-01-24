@@ -43,6 +43,7 @@ const editor = useEditor({
         levels: [],
       },
     }),
+    // 源码：https://github.com/ueberdosis/tiptap/blob/main/packages/extension-mention/src/mention.ts
     Mention.configure({
       HTMLAttributes: {
         class: "mention",
