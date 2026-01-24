@@ -24,7 +24,6 @@
 <script setup lang="ts">
 import { useEditor, EditorContent } from "@tiptap/vue-3";
 import StarterKit from "@tiptap/starter-kit";
-import { Markdown } from "@tiptap/markdown";
 import { onBeforeUnmount, watch } from "vue";
 
 const props = defineProps<{
@@ -36,21 +35,16 @@ const emits = defineEmits<{
 // 编辑器实例
 const editor = useEditor({
   content: props.modelContent,
-  extensions: [StarterKit, Markdown],
-  contentType: "markdown",
+  extensions: [
+    StarterKit.configure({
+      heading: {
+        levels: [],
+      },
+    }),
+  ],
   onUpdate: ({ editor }) => {
     // 编辑器内容变化，往父组件同步
-    emits("update:modelContent", editor.getHTML());
-    // console.log(editor.getHTML());
-    // console.log(editor.getJSON());
-    // console.log(editor.getText());
-    fetch("http://localhost:3000/saveContent", {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-      },
-      body: JSON.stringify({ content: editor.getText() }),
-    });
+    emits("update:modelContent", editor.getText());
   },
 });
 // 外部v-model更新内容，同步到编辑器
@@ -58,7 +52,7 @@ watch(
   () => props.modelContent,
   (newContent) => {
     // 如果内容不一样，才更新，避免重复写入
-    if (editor.value?.getHTML() !== newContent) {
+    if (editor.value?.getText() !== newContent) {
       editor.value?.commands.setContent(newContent);
     }
   }

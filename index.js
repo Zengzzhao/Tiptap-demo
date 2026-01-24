@@ -1,1 +1,0 @@
-const VALID_VAR_REGEX = /{{[^{}\s]+}}/;
