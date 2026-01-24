@@ -14,82 +14,66 @@
   </div>
 </template>
 
-<script>
-export default {
-  props: {
-    items: {
-      type: Array,
-      required: true,
-    },
-
-    command: {
-      type: Function,
-      required: true,
-    },
-  },
-
-  data() {
-    return {
-      selectedIndex: 0,
-    }
-  },
-
-  watch: {
-    items() {
-      this.selectedIndex = 0
-    },
-  },
-
-  methods: {
-    onKeyDown({ event }) {
-      if (event.key === 'ArrowUp') {
-        this.upHandler()
-        return true
-      }
-
-      if (event.key === 'ArrowDown') {
-        this.downHandler()
-        return true
-      }
-
-      if (event.key === 'Enter') {
-        this.enterHandler()
-        return true
-      }
-
-      return false
-    },
-
-    upHandler() {
-      this.selectedIndex = (this.selectedIndex + this.items.length - 1) % this.items.length
-    },
-
-    downHandler() {
-      this.selectedIndex = (this.selectedIndex + 1) % this.items.length
-    },
-
-    enterHandler() {
-      this.selectItem(this.selectedIndex)
-    },
-
-    selectItem(index) {
-      const item = this.items[index]
-
-      if (item) {
-        this.command({ id: item })
-      }
-    },
-  },
+<script setup lang="ts">
+import { ref, watch } from "vue";
+export interface Props {
+  items: Array<any>;
+  command: Function;
 }
+const props = defineProps<Props>();
+const selectedIndex = ref(0);
+watch(
+  () => props.items,
+  () => {
+    selectedIndex.value = 0;
+  },
+);
+const onKeyDown = ({ event }: { event: KeyboardEvent }) => {
+  if (event.key === "ArrowUp") {
+    upHandler();
+    return true;
+  }
+
+  if (event.key === "ArrowDown") {
+    downHandler();
+    return true;
+  }
+
+  if (event.key === "Enter") {
+    selectItem(selectedIndex.value);
+    return true;
+  }
+
+  return false;
+};
+const upHandler = () => {
+  selectedIndex.value =
+    (selectedIndex.value + props.items.length - 1) % props.items.length;
+};
+const downHandler = () => {
+  selectedIndex.value = (selectedIndex.value + 1) % props.items.length;
+};
+const selectItem = (index: number) => {
+  const item = props.items[index];
+  if (item) {
+    props.command({ id: item });
+  }
+};
+
+defineExpose({
+  onKeyDown,
+});
 </script>
 
 <style lang="scss">
 /* Dropdown menu */
 .dropdown-menu {
-  background: var(--white);
-  border: 1px solid var(--gray-1);
+  background: #fff;
+  border: 1px solid rgba(61, 37, 20, 0.05);
   border-radius: 0.7rem;
-  box-shadow: var(--shadow);
+  box-shadow:
+    0px 12px 33px 0px rgba(0, 0, 0, 0.06),
+    0px 3.618px 9.949px 0px rgba(0, 0, 0, 0.04);
   display: flex;
   flex-direction: column;
   gap: 0.1rem;
@@ -98,6 +82,9 @@ export default {
   position: relative;
 
   button {
+    padding: 0.375rem 0.625rem;
+    border: none;
+    border-radius: 0.5rem;
     align-items: center;
     background-color: transparent;
     display: flex;
@@ -107,11 +94,11 @@ export default {
 
     &:hover,
     &:hover.is-selected {
-      background-color: var(--gray-3);
+      background-color: rgba(61, 37, 20, 0.12);
     }
 
     &.is-selected {
-      background-color: var(--gray-2);
+      background-color: rgba(61, 37, 20, 0.08);
     }
   }
 }

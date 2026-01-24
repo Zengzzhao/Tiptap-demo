@@ -2,7 +2,7 @@ import { computePosition, flip, shift } from "@floating-ui/dom";
 import { posToDOMRect, VueRenderer } from "@tiptap/vue-3";
 import MentionList from "./MentionList.vue";
 
-const updatePosition = (editor, element) => {
+const updatePosition = (editor: any, element: HTMLElement) => {
   const virtualElement = {
     getBoundingClientRect: () =>
       posToDOMRect(
@@ -25,7 +25,7 @@ const updatePosition = (editor, element) => {
 };
 
 export default {
-  items: ({ query }) => {
+  items: ({ query }: { query: string }) => {
     return [
       "Lea Thompson",
       "Cyndi Lauper",
@@ -58,15 +58,11 @@ export default {
   },
 
   render: () => {
-    let component;
+    let component: any;
 
     return {
-      onStart: (props) => {
+      onStart: (props: any) => {
         component = new VueRenderer(MentionList, {
-          // using vue 2:
-          // parent: this,
-          // propsData: props,
-          // using vue 3:
           props,
           editor: props.editor,
         });
@@ -82,7 +78,7 @@ export default {
         updatePosition(props.editor, component.element);
       },
 
-      onUpdate(props) {
+      onUpdate(props: any) {
         component.updateProps(props);
 
         if (!props.clientRect) {
@@ -92,7 +88,7 @@ export default {
         updatePosition(props.editor, component.element);
       },
 
-      onKeyDown(props) {
+      onKeyDown(props: any) {
         if (props.event.key === "Escape") {
           component.destroy();
 
