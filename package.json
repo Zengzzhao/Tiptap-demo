@@ -14,13 +14,16 @@
     "type-check": "vue-tsc --build"
   },
   "dependencies": {
+    "@floating-ui/dom": "^1.7.4",
     "@tiptap/core": "^3.10.4",
     "@tiptap/extension-bold": "^3.10.4",
     "@tiptap/extension-highlight": "^3.10.7",
+    "@tiptap/extension-mention": "^3.17.0",
     "@tiptap/extension-typography": "^3.10.7",
     "@tiptap/markdown": "^3.10.7",
     "@tiptap/pm": "^3.10.1",
     "@tiptap/starter-kit": "^3.10.1",
+    "@tiptap/suggestion": "^3.17.0",
     "@tiptap/vue-3": "^3.10.1",
     "@vueuse/core": "^14.0.0",
     "pinia": "^3.0.3",

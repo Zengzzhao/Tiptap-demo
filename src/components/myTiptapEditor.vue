@@ -25,6 +25,8 @@
 import { useEditor, EditorContent } from "@tiptap/vue-3";
 import StarterKit from "@tiptap/starter-kit";
 import { onBeforeUnmount, watch } from "vue";
+import Mention from "@tiptap/extension-mention";
+import suggestion from "./suggestion";
 
 const props = defineProps<{
   modelContent: string;
@@ -32,7 +34,7 @@ const props = defineProps<{
 const emits = defineEmits<{
   (e: "update:modelContent", value: string): void;
 }>();
-// 编辑器实例
+
 const editor = useEditor({
   content: props.modelContent,
   extensions: [
@@ -40,6 +42,12 @@ const editor = useEditor({
       heading: {
         levels: [],
       },
+    }),
+    Mention.configure({
+      HTMLAttributes: {
+        class: "mention",
+      },
+      suggestion,
     }),
   ],
   onUpdate: ({ editor }) => {
@@ -55,10 +63,9 @@ watch(
     if (editor.value?.getText() !== newContent) {
       editor.value?.commands.setContent(newContent);
     }
-  }
+  },
 );
 
-// 卸载前销毁编辑器实例
 onBeforeUnmount(() => {
   editor.value?.destroy();
 });
@@ -86,6 +93,16 @@ onBeforeUnmount(() => {
   outline: none;
   .my-bold {
     color: rebeccapurple;
+  }
+  :first-child {
+    margin-top: 0;
+  }
+  .mention {
+    background-color: var(--purple-light);
+    border-radius: 0.4rem;
+    box-decoration-break: clone;
+    color: var(--purple);
+    padding: 0.1rem 0.3rem;
   }
 }
 </style>
